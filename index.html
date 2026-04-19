@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Fitness Trainer - Real-time posture detection and exercise tracking powered by AI. Get instant form feedback, count reps automatically, and train smarter.">
+    <title>AI Fitness Trainer — Real-Time Posture Detection</title>
+    <link rel="icon" type="image/png" href="assets/app_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav id="main-nav" class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <img src="assets/app_logo.png" alt="AI Fitness Trainer Logo" class="logo-img">
+                <span class="logo-text">FitAI<span class="accent">Pro</span></span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+                <li><a href="#features" class="nav-link" data-section="features">Features</a></li>
+                <li><a href="#exercises" class="nav-link" data-section="exercises">Exercises</a></li>
+                <li><a href="#stats" class="nav-link" data-section="stats">My Stats</a></li>
+            </ul>
+            <button class="nav-cta" id="start-workout-btn">
+                <i class="fas fa-play"></i> Start Workout
+            </button>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-particles" id="hero-particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-microchip"></i> AI-Powered Fitness
+            </div>
+            <h1 class="hero-title">
+                Your Personal <br>
+                <span class="gradient-text">AI Fitness Trainer</span>
+            </h1>
+            <p class="hero-subtitle">
+                Real-time posture detection, automatic rep counting, and instant form feedback — all powered by cutting-edge AI right in your browser.
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary btn-lg" id="hero-start-btn">
+                    <i class="fas fa-camera"></i> Start Training
+                </button>
+                <button class="btn btn-outline btn-lg" id="hero-learn-btn">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </button>
+            </div>
+            <div class="hero-stats-row">
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-count="6">0</span>
+                    <span class="hero-stat-label">Exercises</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-count="33">0</span>
+                    <span class="hero-stat-label">Body Points</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-count="100">0</span>
+                    <span class="hero-stat-label">% Free</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-phone-mockup">
+                <div class="phone-screen">
+                    <div class="skeleton-demo" id="skeleton-demo">
+                        <canvas id="demo-canvas" width="280" height="400"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURES SECTION ==================== -->
+    <section id="features" class="features-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-sparkles"></i> Why FitAI Pro</span>
+                <h2 class="section-title">Train Smarter with <span class="gradient-text">AI Technology</span></h2>
+                <p class="section-desc">Powered by MediaPipe's state-of-the-art pose estimation, running entirely in your browser.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" id="feature-pose">
+                    <div class="feature-icon">
+                        <i class="fas fa-person-running"></i>
+                    </div>
+                    <h3>Real-Time Pose Detection</h3>
+                    <p>33 body landmarks tracked at 30+ FPS using cutting-edge computer vision. No lag, no cloud processing.</p>
+                </div>
+                <div class="feature-card" id="feature-reps">
+                    <div class="feature-icon">
+                        <i class="fas fa-arrows-rotate"></i>
+                    </div>
+                    <h3>Automatic Rep Counting</h3>
+                    <p>Smart algorithms detect exercise phases and count your reps automatically with high accuracy.</p>
+                </div>
+                <div class="feature-card" id="feature-form">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-check"></i>
+                    </div>
+                    <h3>Form Feedback</h3>
+                    <p>Get instant visual and audio feedback on your posture to prevent injuries and maximize gains.</p>
+                </div>
+                <div class="feature-card" id="feature-privacy">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>100% Private</h3>
+                    <p>Everything runs locally in your browser. Your video never leaves your device. Zero data collection.</p>
+                </div>
+                <div class="feature-card" id="feature-exercises">
+                    <div class="feature-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Multiple Exercises</h3>
+                    <p>Squats, push-ups, bicep curls, lunges, shoulder presses, and jumping jacks with more coming soon.</p>
+                </div>
+                <div class="feature-card" id="feature-stats">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Track your workout history, see trends, and monitor your fitness journey with detailed analytics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EXERCISES SECTION ==================== -->
+    <section id="exercises" class="exercises-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-fire"></i> Exercise Library</span>
+                <h2 class="section-title">Choose Your <span class="gradient-text">Workout</span></h2>
+                <p class="section-desc">Select an exercise below and start training with real-time AI guidance.</p>
+            </div>
+            <div class="exercises-grid" id="exercises-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WORKOUT MODE OVERLAY ==================== -->
+    <div id="workout-overlay" class="workout-overlay hidden">
+        <div class="workout-top-bar">
+            <button class="workout-back-btn" id="workout-back-btn">
+                <i class="fas fa-arrow-left"></i> Exit
+            </button>
+            <div class="workout-exercise-name" id="workout-exercise-name">Squats</div>
+            <div class="workout-timer" id="workout-timer">
+                <i class="fas fa-clock"></i> <span id="timer-display">00:00</span>
+            </div>
+        </div>
+
+        <div class="workout-main">
+            <div class="workout-video-container">
+                <video id="webcam-video" autoplay playsinline muted></video>
+                <canvas id="pose-canvas"></canvas>
+                <div class="workout-loading" id="workout-loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading AI Model...</p>
+                </div>
+            </div>
+
+            <div class="workout-sidebar">
+                <div class="workout-stat-card rep-card">
+                    <div class="stat-label">REPS</div>
+                    <div class="stat-value" id="rep-count">0</div>
+                    <div class="stat-target" id="rep-target"></div>
+                </div>
+                <div class="workout-stat-card form-card">
+                    <div class="stat-label">FORM SCORE</div>
+                    <div class="form-ring">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                            <circle cx="60" cy="60" r="52" class="ring-fill" id="form-ring-fill"/>
+                        </svg>
+                        <div class="ring-text" id="form-score">--%</div>
+                    </div>
+                </div>
+                <div class="workout-stat-card feedback-card">
+                    <div class="stat-label">AI FEEDBACK</div>
+                    <div class="feedback-text" id="feedback-text">
+                        <i class="fas fa-robot"></i> Position yourself in frame to begin
+                    </div>
+                </div>
+                <div class="workout-stat-card angles-card">
+                    <div class="stat-label">KEY ANGLES</div>
+                    <div class="angles-list" id="angles-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div class="workout-controls">
+                    <button class="btn btn-primary" id="pause-btn">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="btn btn-danger" id="finish-btn">
+                        <i class="fas fa-stop"></i> Finish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== WORKOUT SUMMARY MODAL ==================== -->
+    <div id="summary-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content summary-modal-content">
+            <div class="summary-header">
+                <div class="summary-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2>Workout Complete!</h2>
+            </div>
+            <div class="summary-stats" id="summary-stats">
+                <!-- Populated by JS -->
+            </div>
+            <div class="summary-actions">
+                <button class="btn btn-primary btn-lg" id="summary-close-btn">
+                    <i class="fas fa-check"></i> Great Job!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STATS SECTION ==================== -->
+    <section id="stats" class="stats-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-chart-bar"></i> Analytics</span>
+                <h2 class="section-title">Your Fitness <span class="gradient-text">Dashboard</span></h2>
+                <p class="section-desc">Track your progress and see your improvement over time.</p>
+            </div>
+
+            <div class="stats-overview" id="stats-overview">
+                <div class="stat-overview-card" id="stat-total-workouts">
+                    <div class="stat-overview-icon"><i class="fas fa-fire-flame-curved"></i></div>
+                    <div class="stat-overview-value" id="total-workouts">0</div>
+                    <div class="stat-overview-label">Total Workouts</div>
+                </div>
+                <div class="stat-overview-card" id="stat-total-reps">
+                    <div class="stat-overview-icon"><i class="fas fa-repeat"></i></div>
+                    <div class="stat-overview-value" id="total-reps">0</div>
+                    <div class="stat-overview-label">Total Reps</div>
+                </div>
+                <div class="stat-overview-card" id="stat-total-time">
+                    <div class="stat-overview-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="stat-overview-value" id="total-time">0m</div>
+                    <div class="stat-overview-label">Total Time</div>
+                </div>
+                <div class="stat-overview-card" id="stat-avg-form">
+                    <div class="stat-overview-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-overview-value" id="avg-form">--%</div>
+                    <div class="stat-overview-label">Avg. Form Score</div>
+                </div>
+            </div>
+
+            <div class="stats-charts-area">
+                <div class="chart-card" id="history-chart-card">
+                    <h3><i class="fas fa-history"></i> Workout History</h3>
+                    <div class="history-list" id="history-list">
+                        <div class="empty-state">
+                            <i class="fas fa-dumbbell"></i>
+                            <p>No workouts yet. Start training to see your history!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-card" id="breakdown-chart-card">
+                    <h3><i class="fas fa-chart-pie"></i> Exercise Breakdown</h3>
+                    <canvas id="breakdown-canvas" width="300" height="300"></canvas>
+                    <div class="breakdown-legend" id="breakdown-legend"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/app_logo.png" alt="FitAI Pro" class="footer-logo">
+                    <span class="logo-text">FitAI<span class="accent">Pro</span></span>
+                    <p>AI-powered fitness training, running entirely in your browser.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#hero">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#exercises">Exercises</a>
+                    <a href="#stats">Stats</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FitAI Pro. All rights reserved. Built with <i class="fas fa-heart" style="color: var(--accent-pink)"></i> and AI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js"></script>
+    <script src="js/exercises.js"></script>
+    <script src="js/poseDetection.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

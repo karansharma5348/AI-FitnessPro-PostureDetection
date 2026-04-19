@@ -1,0 +1,9 @@
+{
+  "name": "ai-fitness-trainer",
+  "version": "1.0.0",
+  "description": "AI Fitness Trainer with real-time posture detection",
+  "scripts": {
+    "dev": "npx -y http-server . -p 8080 -o -c-1",
+    "start": "npx -y http-server . -p 8080 -o -c-1"
+  }
+}
